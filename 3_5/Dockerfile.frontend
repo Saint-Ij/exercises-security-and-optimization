@@ -18,8 +18,8 @@ RUN useradd -m appuser
 
 RUN chown appuser .
 
-USER appuser
-
 RUN npm run build && npm install -g serve
+
+USER appuser
 
 CMD ["serve", "-s", "-l", "5001", "build"]
