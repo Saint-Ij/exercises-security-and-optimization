@@ -1,0 +1,16 @@
+FROM golang
+
+WORKDIR /usr/src/app
+
+EXPOSE 8080
+
+COPY code/example-backend .
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+RUN useradd -m appuser && go build && go test ./... && \
+    chown appuser . && rm -rf cache/
+
+USER appuser
+
+CMD ["./server"]
