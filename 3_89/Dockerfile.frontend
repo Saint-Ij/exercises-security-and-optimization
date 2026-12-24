@@ -1,0 +1,23 @@
+FROM node:16-alpine AS build-stage
+
+EXPOSE 5001
+
+WORKDIR /usr/src/app
+
+COPY code/example-frontend .
+
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+RUN npm i && \
+    npm run build  && \
+    npm install -g serve && rm -rf src/
+
+FROM node:16-alpine
+
+COPY --from=build-stage /usr/src/app/build .
+
+RUN adduser -D appuser &&  chown appuser .
+
+USER appuser
+
+CMD ["serve", "-s", "-l", "5001", "build"]
