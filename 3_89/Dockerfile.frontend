@@ -8,7 +8,7 @@ ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 RUN npm i && \
     npm run build  && \
-    npm install -g serve && rm -rf src/
+    rm -rf src/
 
 
 
@@ -16,9 +16,10 @@ FROM node:16-alpine
 
 EXPOSE 5001
 
-COPY --from=build-stage /usr/src/app/build .
+COPY --from=build-stage /usr/src/app/build ./build
 
-RUN adduser -D appuser &&  chown appuser .
+RUN adduser -D appuser &&  chown appuser . && \
+    npm install -g serve
 
 USER appuser
 
