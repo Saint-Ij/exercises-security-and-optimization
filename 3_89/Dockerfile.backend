@@ -18,8 +18,4 @@ ENV REQUEST_ORIGIN=http://localhost:5001
 
 COPY --from=build-stage /usr/src/app/server .
 
-RUN adduser -D appuser
-
-USER appuser
-
 ENTRYPOINT ["./server"]
