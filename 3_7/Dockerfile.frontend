@@ -9,7 +9,7 @@ COPY code/example-frontend .
 ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 RUN npm i && \
-    useradd -m appuser && \
+    adduser -D appuser && \
     chown appuser . && \
     npm run build  && \
     npm install -g serve && rm -rf src/
